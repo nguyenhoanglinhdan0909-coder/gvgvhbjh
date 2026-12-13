@@ -1,0 +1,75 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>40 câu • To V hay V-ing?</title>
+<style>
+body{background:#edf6f3;color:#183b43;font:17px/1.55 system-ui;margin:4vh auto;padding:0 14px;max-width:700px}main,details{background:white;border-radius:20px;padding:clamp(15px,4vw,30px);margin:16px 0;box-shadow:0 5px 20px #183b430c}h1{margin:0;font-size:30px}b,summary{color:#006958}button,select{font:inherit;border:1px solid #c6dbd8;background:white;color:inherit;padding:10px;border-radius:12px;cursor:pointer}button:disabled{cursor:default}nav{display:flex;justify-content:space-between;align-items:center;gap:6px}#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}#choices button{text-align:left;padding:14px}#next{background:#006958;color:white}.yes{background:#d8f7e5;color:#075337}.no{background:#ffe3da;color:#922a11}progress{width:100%;accent-color:#008775}h2{font-size:22px;min-height:68px}#why{margin-top:16px}summary{cursor:pointer;font-weight:bold}#map{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:12px}#map button{padding:7px 0}button:enabled:hover{border-color:#008775}mark{background:#fff0b6;color:inherit}small{letter-spacing:2px}
+</style>
+<small>NGỮ PHÁP • 40 CÂU</small><h1>To V hay V-ing?</h1>Chọn dạng đúng của động từ để hoàn thành câu.
+<main><nav><select aria-label="Chọn câu" id="jump" onchange="show(+this.value)"></select><b id="score"></b></nav><progress max="40" id="bar"></progress>
+<h2 id="q"></h2><nav><button id="prev" onclick="show(i-1)">← Trước</button><button onclick="delete answers[i];show(i)">Làm lại câu</button><button id="next" onclick="advance()">Tiếp →</button></nav><p id="choices"></p><div id="why" aria-live="polite"></div></main>
+<details><summary>Mẹo nhớ 12 động từ</summary><p id="rules"></p><b>Học rồi luyện</b><br>I learn to swim. → Tôi học bơi.<br>I practice swimming. → Tôi luyện bơi.<p>Hãy đọc cả cụm thành tiếng. Ý nghĩa chỉ giúp gợi nhớ, mỗi động từ có cách kết hợp riêng.</p></details>
+<details id="review"><summary>Xem kết quả từng câu</summary>Ô xanh là câu đúng, ô đỏ là câu sai. Chọn số để xem lại.<div id="map"></div></details>
+<button onclick="if(confirm('Xóa kết quả và làm lại từ đầu?')){answers=[];show(0)}">Làm lại toàn bài</button>
+<script>
+const rows=`4|I am learning _ a car.|drive driving|Tôi đang học lái ô tô.
+6|My sisters enjoy _ in the sea.|swim swimming|Các chị tôi thích bơi ở biển.
+2|We decided _ home early.|go going|Chúng tôi quyết định về nhà sớm.
+9|Would you mind _ the door?|close closing|Bạn có phiền đóng cửa giúp mình không?
+8|Lan finished _ her homework at seven.|do doing|Lan làm xong bài tập lúc bảy giờ.
+0|I want _ a new bike.|buy buying|Tôi muốn mua một chiếc xe đạp mới.
+11|Minh suggested _ the bus.|take taking|Minh đề nghị đi xe buýt.
+5|They plan _ Hội An in June.|visit visiting|Họ dự định đến thăm Hội An vào tháng Sáu.
+1|I promise _ you tonight.|call calling|Tôi hứa sẽ gọi cho bạn tối nay.
+7|Do you fancy _ a film tonight?|watch watching|Tối nay bạn có muốn xem phim không?
+10|We avoid _ out at noon.|go going|Chúng tôi tránh ra ngoài vào buổi trưa.
+3|Dad agreed _ me with my project.|help helping|Bố đồng ý giúp tôi làm dự án.
+6|Do you enjoy _ comics?|read reading|Bạn có thích đọc truyện tranh không?
+4|Mai is learning _ the guitar.|play playing|Mai đang học chơi đàn ghi-ta.
+8|Have you finished _ your room?|clean cleaning|Bạn đã dọn phòng xong chưa?
+11|Our teacher suggested _ a diary.|keep keeping|Cô giáo đề nghị chúng tôi viết nhật ký.
+0|My brother wants _ a pilot.|be being|Em trai tôi muốn trở thành phi công.
+5|I plan _ a new club next term.|join joining|Tôi dự định tham gia một câu lạc bộ mới vào học kỳ tới.
+9|I don't mind _ for you.|wait waiting|Tôi không ngại đợi bạn.
+2|She decided _ her hair short.|cut cutting|Cô ấy quyết định cắt tóc ngắn.
+10|Please avoid _ noise in the library.|make making|Hãy tránh gây ồn trong thư viện.
+7|I fancy _ a walk after lunch.|take taking|Tôi muốn đi dạo sau bữa trưa.
+3|The boys agreed _ the toys.|share sharing|Các cậu bé đồng ý dùng chung đồ chơi.
+1|Nam promised _ my book on Friday.|return returning|Nam hứa sẽ trả sách cho tôi vào thứ Sáu.
+4|When did you learn _ a bike?|ride riding|Bạn học đi xe đạp khi nào?
+8|We finished _ the classroom at four.|decorate decorating|Chúng tôi trang trí lớp học xong lúc bốn giờ.
+6|My dad enjoys _ dinner for us.|cook cooking|Bố tôi thích nấu bữa tối cho cả nhà.
+0|Do you want _ with us?|come coming|Bạn có muốn đi cùng chúng tôi không?
+10|I avoid _ coffee at night.|drink drinking|Tôi tránh uống cà phê vào buổi tối.
+2|They decided _ a picnic by the river.|have having|Họ quyết định đi dã ngoại bên bờ sông.
+1|We promise _ the rules.|follow following|Chúng tôi hứa sẽ tuân thủ nội quy.
+9|Would you mind _ that again?|say saying|Bạn có phiền nói lại điều đó không?
+5|My parents plan _ a small shop.|open opening|Bố mẹ tôi dự định mở một cửa hàng nhỏ.
+11|Hoa suggested _ trees in the school garden.|plant planting|Hoa đề nghị trồng cây trong vườn trường.
+7|Do you fancy _ badminton on Sunday?|play playing|Bạn có muốn chơi cầu lông vào Chủ nhật không?
+3|My friend agreed _ me a pen.|lend lending|Bạn tôi đồng ý cho tôi mượn một cây bút.
+4|The children are learning _ bread.|make making|Bọn trẻ đang học làm bánh mì.
+6|We enjoyed _ bread together yesterday.|make making|Hôm qua chúng tôi rất thích làm bánh mì cùng nhau.
+11|Tom suggested _ a photo of the team.|take taking|Tom đề nghị chụp ảnh cả đội.
+2|We decided _ a photo of the team.|take taking|Chúng tôi quyết định chụp ảnh cả đội.`.split('\n').map(r=>r.split('|'))
+const verbs='want promise decide agree learn plan enjoy fancy finish mind avoid suggest'.split(' '),vn='muốn|hứa|quyết định|đồng ý|học|dự định|thích|muốn, thích|làm xong|ngại, phiền|tránh|đề nghị'.split('|'),$=id=>document.getElementById(id)
+let answers=[],i=0
+$('rules').innerHTML=verbs.map((v,k)=>(k%6?'':k?'<br><br><b>Động từ + V-ing</b><br>':'<b>Động từ + to V</b><br>')+v+' ('+vn[k]+')').join(' ')
+function advance(){if(i<39)show(i+1);else{let j=rows.findIndex((_,n)=>answers[n]==null);if(j>=0)show(j);else $('review').open=true}}
+function show(n){
+i=n
+let [k,s,p,t]=rows[i], [v,g]=p.split(' '), a=k<6?'to '+v:g,opts=[v,'to '+v,g,v==='be'?'is':v+(/(go|do|watch|finish)$/.test(v)?'es':'s')]
+if(v==='have')opts[3]='has'
+opts.splice(opts.indexOf(a),1);opts.splice(+'1302203103213012201303121023302101232010'[i],0,a)
+let x=answers[i],done=answers.filter(Boolean).length,correct=answers.filter(z=>z?.ok).length
+$('score').textContent='Đúng '+correct+' · Đã làm '+done+'/40'
+$('bar').value=done
+$('jump').innerHTML=rows.map((_,j)=>'<option value="'+j+'">Câu '+(j+1)+(answers[j]?answers[j].ok?' ✓':' ✗':'')+'</option>').join('')
+$('jump').value=i
+$('prev').disabled=!i
+$('next').textContent=i<39?'Tiếp →':done===40?'Kết quả':'Câu trống'
+$('q').innerHTML=s.replace('_',x?'<mark>'+a+'</mark>':'_____')
+$('choices').innerHTML=opts.map((o,j)=>'<button '+(x?'disabled class="'+(o===a?'yes':x.o===o?'no':'')+'"':'')+'>'+ 'ABCD'[j]+'. '+o+(x&&o===a?' ✓':x&&o===x.o?' ✗':'')+'</button>').join('')
+Array.from($('choices').children).forEach((b,j)=>b.onclick=()=>{if(!answers[i]){answers[i]={o:opts[j],ok:opts[j]===a};show(i)}})
+$('why').innerHTML=x?'<b>'+(x.ok?'Chính xác!':'Bạn chọn “'+x.o+'”. Đáp án đúng là “'+a+'”.')+'</b><p>Sau <b>'+verbs[k]+'</b> ('+vn[k]+'), dùng '+(k<6?'to + động từ nguyên mẫu':'động từ thêm -ing')+'. Ghi nhớ cụm <b>'+verbs[k]+' '+a+'</b>.</p>'+t+(done===40?'<p><b>Hoàn thành · '+correct+'/40 câu đúng · '+correct/4+'/10 điểm</b></p>':''):''
+$('map').innerHTML=rows.map((_,j)=>'<button onclick="show('+j+')" class="'+(answers[j]?answers[j].ok?'yes':'no':'')+'">'+(j+1)+'</button>').join('')
+}
+show(0)
+</script></html>
